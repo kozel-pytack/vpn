@@ -12,5 +12,7 @@ cp menu/menu /root/vip/menu/menu
 chmod +x /usr/local/sbin/* /root/vip/menu/menu
 cp -rf slowdns/* /root/slowdns/
 sed -i "s/__NS_BARU__/$NS/" /root/slowdns/slowdns.env
+echo "File SC udah ke-copy, sekarang install slowdns service..."
+bash /root/slowdns/install.sh install
 echo "Install selesai! Domain: $DOMAIN | NS: $NS"
 echo "Ketik 'menu' buat buka menu"
