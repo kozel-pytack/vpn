@@ -28,11 +28,13 @@
 | [23] CHANGE NS | [24] UNINSTALL | [00] CLEAR CACHE |
 
 ## CARA INSTALL
+```bash
 apt update -y && apt install -y git
 git clone https://github.com/kozel-pytack/vpn.git
 cd vpn
 chmod +x install.sh
 ./install.sh
+```
 
 ## CARA UPDATE
 Ketik menu lalu pilih [12] UPDATE MENU
