@@ -1,0 +1,30 @@
+#!/bin/bash
+while true; do
+clear
+R="\e[1;31m"
+G="\e[92;1m"
+Y="\e[33m"
+B="\e[34m"
+C="\e[36m"
+W="\e[37;1m"
+NC="\e[0m"
+echo -e " ${NC}╭══════════════════════════════════════════╮"
+echo -e " ${NC}│\e[1;97;101m           SLOWDNS MENU                   \e[0m${NC}│"
+echo -e " ${NC}╰══════════════════════════════════════════╯"
+echo -e " ${B}╭══════════════════════════════════════════╮${NC}"
+echo -e " ${B}│${NC} ${Y}[${G}1${Y}]${NC} ${W}CREATE SLOWDNS${NC}                       ${B}│${NC}"
+echo -e " ${B}│${NC} ${Y}[${G}2${Y}]${NC} ${W}DELETE SLOWDNS${NC}                       ${B}│${NC}"
+echo -e " ${B}│${NC} ${Y}[${G}3${Y}]${NC} ${W}CHECK SLOWDNS USER${NC}                   ${B}│${NC}"
+echo -e " ${B}│${NC} ${Y}[${G}4${Y}]${NC} ${W}RENEW SLOWDNS${NC}                        ${B}│${NC}"
+echo -e " ${B}│${NC} ${Y}[${G}0${Y}]${NC} ${W}BACK${NC}                                ${B}│${NC}"
+echo -e " ${B}╰══════════════════════════════════════════╯${NC}"
+read -p " Options [ 0 - 4 ] : " opt
+case $opt in
+1) add-slowdns; read -n1 -p "Enter to back...";;
+2) del-slowdns; read -n1 -p "Enter to back...";;
+3) cek-slowdns; read -n1 -p "Enter to back...";;
+4) renew-slowdns; read -n1 -p "Enter to back...";;
+0) menu; exit;;
+*) echo "Salah!"; sleep 1;;
+esac
+done

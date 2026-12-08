@@ -1,0 +1,24 @@
+#!/bin/bash
+clear
+GREEN='\033[0;32m'
+CYAN='\033[0;36m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m'
+echo -e "${CYAN}"
+echo "╔══════════════════════════════╗"
+echo "║      HAPUS AKUN SLOWDNS      ║"
+echo "╚══════════════════════════════╝"
+echo -e "${NC}"
+read -p "Username yang mau dihapus: " user
+if ! id "$user" &>/dev/null; then
+  echo -e "${RED}User $user tidak ditemukan!${NC}"
+  exit 1
+fi
+pkill -u "$user" 2>/dev/null
+userdel -f "$user" 2>/dev/null
+echo ""
+echo -e "${CYAN}═══════════════════════════════${NC}"
+echo -e "User    : ${RED}$user${NC}"
+echo -e "Status  : ${GREEN}BERHASIL DIHAPUS${NC}"
+echo -e "${CYAN}═══════════════════════════════${NC}"

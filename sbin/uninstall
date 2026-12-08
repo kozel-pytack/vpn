@@ -1,0 +1,34 @@
+#!/bin/bash
+clear
+echo -e "\e[41;1;37m          UNINSTALL MENU          \e[0m"
+echo -e "\e[1;34m┌────────────────────────────────┐\e[0m"
+printf "\e[1;34m│\e[0m \e[1;34m│\e[0m \e[1;37m%s\e[0m \e[1;34m│\e[0m \e[0;37m%-25s\e[0m\e[1;34m│\e[0m\n" "1" "Uninstall Total"
+printf "\e[1;34m│\e[0m \e[1;34m│\e[0m \e[1;37m%s\e[0m \e[1;34m│\e[0m \e[0;37m%-25s\e[0m\e[1;34m│\e[0m\n" "2" "Hapus Akun VPN Saja"
+printf "\e[1;34m│\e[0m \e[1;34m│\e[0m \e[1;37m%s\e[0m \e[1;34m│\e[0m \e[0;37m%-25s\e[0m\e[1;34m│\e[0m\n" "0" "Back To Menu"
+echo -e "\e[1;34m└────────────────────────────────┘\e[0m"
+echo ""
+read -p "Select menu : " pil
+case $pil in
+1)
+  echo "Yakin UNINSTALL TOTAL? (y/n)"
+  read -p "> " yn
+  [[ "$yn" != "y" && "$yn" != "Y" ]] && echo "Dibatalkan." && sleep 1 && menu && exit 0
+  systemctl stop nginx xray haproxy dropbear 2>/dev/null
+  systemctl disable nginx xray haproxy 2>/dev/null
+  crontab -r 2>/dev/null; rm -f /etc/cron.d/* 2>/dev/null
+  rm -rf /root/sc-kozel /etc/xray /usr/local/sbin/menu* /usr/local/sbin/uninstall /usr/local/sbin/kacuk /usr/local/sbin/kontol /usr/local/sbin/fixcert /usr/local/sbin/member /usr/local/sbin/lock /usr/local/sbin/limitspeed /usr/local/sbin/m-sshws 2>/dev/null
+  echo "UNINSTALL TOTAL SELESAI. VPS sudah polos, SSH 22 tetap jalan."
+  sleep 2
+  ;;
+2)
+  echo "Menghapus semua akun VPN..."
+  for u in $(awk -F: '$3>=1000 && $1!="nobody" {print $1}' /etc/passwd); do userdel -r "$u" 2>/dev/null; done
+  rm -f /etc/xray/*.json 2>/dev/null
+  systemctl restart xray 2>/dev/null
+  echo "Semua akun VPN sudah dihapus, SC tetap jalan."
+  sleep 2
+  menu
+  ;;
+0) menu ;;
+*) echo "Pilihan salah!"; sleep 1; uninstall ;;
+esac

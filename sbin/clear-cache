@@ -1,0 +1,9 @@
+#!/bin/bash
+# Auto Clear Cache - by KOZEL
+sync
+echo 3 > /proc/sys/vm/drop_caches
+journalctl --vacuum-size=100M --vacuum-time=7d >/dev/null 2>&1
+systemctl restart systemd-journald >/dev/null 2>&1
+find /var/log -type f -name "*.log" -size +50M -delete 2>/dev/null
+find /tmp -type f -atime +7 -delete 2>/dev/null
+echo "[$(date '+%d-%m-%Y %H:%M:%S')] Cache dibersihkan" >> /var/log/clear-cache.log

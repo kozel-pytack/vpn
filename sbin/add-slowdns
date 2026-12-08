@@ -1,0 +1,55 @@
+#!/bin/bash
+clear
+GREEN='\033[0;32m'
+CYAN='\033[0;36m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m'
+echo -e "${CYAN}"
+echo "╔══════════════════════════════╗"
+echo "║       BUAT AKUN SLOWDNS      ║"
+echo "╚══════════════════════════════╝"
+echo -e "${NC}"
+read -p "Username: " user
+read -p "Password: " pass
+read -p "Expired (hari, misal 30): " exp
+expdate=$(date -d "+$exp days" +%Y-%m-%d)
+IP=$(curl -s ipv4.icanhazip.com)
+DOMAIN=$(cat /etc/xray/domain 2>/dev/null || echo "kzll.de5.net")
+NS_HC=$(cat /etc/slowdns/ns_hc 2>/dev/null || cat /root/nsdomain 2>/dev/null || echo "ns.$DOMAIN")
+NS_1F=$(cat /etc/slowdns/ns_1f 2>/dev/null || echo "ns.1f.$DOMAIN")
+NS_ST=$(cat /etc/slowdns/ns_st 2>/dev/null || echo "ns.st.$DOMAIN")
+id "$user" &>/dev/null && userdel -f "$user"
+useradd -M -s /bin/false -e "$expdate" "$user"
+echo "$user:$pass" | chpasswd
+PUB_HC=$(cat /etc/dnstt-hc/server.pub 2>/dev/null || cat /root/slowdns-baru/server.pub 2>/dev/null)
+PUB_1F=$(cat /etc/dnstt-1ftunnel/server.pub 2>/dev/null)
+PUB_ST=$(cat /etc/dnstt-st/server.pub 2>/dev/null || cat /root/slowdns-st/server.pub 2>/dev/null)
+clear
+echo -e "${CYAN}"
+echo "╔══════════════════════════════╗"
+echo "║   SLOWDNS ACCOUNT BERHASIL    ║"
+echo "╚══════════════════════════════╝"
+echo -e "${NC}"
+echo -e "User    : ${GREEN}$user${NC}"
+echo -e "Pass    : ${GREEN}$pass${NC}"
+echo -e "Domain  : ${GREEN}$DOMAIN${NC}"
+echo -e "Host/IP : ${GREEN}$IP${NC}"
+echo -e "Expired : ${GREEN}$expdate${NC}"
+echo -e "${CYAN}═══════════════════════════════${NC}"
+echo ""
+echo -e "${YELLOW}[1] HC - HTTP Custom${NC}"
+echo -e "NS      : ${GREEN}$NS_HC${NC}"
+echo -e "Host    : $DOMAIN"
+echo -e "Pubkey  : $PUB_HC"
+echo ""
+echo -e "${YELLOW}[2] 1F - DNSTT${NC}"
+echo -e "NS      : ${GREEN}$NS_1F${NC}"
+echo -e "Host    : $DOMAIN"
+echo -e "Pubkey  : $PUB_1F"
+echo ""
+echo -e "${YELLOW}[3] ST - SuryaVPN${NC}"
+echo -e "NS      : ${GREEN}$NS_ST${NC}"
+echo -e "Host    : $DOMAIN"
+echo -e "Pubkey  : $PUB_ST"
+echo -e "${CYAN}═══════════════════════════════${NC}"
