@@ -47,4 +47,4 @@ Ketik menu lalu pilih [12] UPDATE MENU
 
 ## TAMPILAN MENU
 
-![menu](menu.jpg)
+![menu](assets/menu.jpg)
