@@ -1,0 +1,102 @@
+#!/bin/bash
+clear
+GREEN='\033[0;32m'
+CYAN='\033[0;36m'
+YELLOW='\033[1;33m'
+RED='\033[0;31m'
+NC='\033[0m'
+mkdir -p /etc/slowdns
+[ -f /etc/slowdns/ns_1f ] || echo "ns.1f.YOUR_DOMAIN" > /etc/slowdns/ns_1f
+[ -f /etc/slowdns/ns_st ] || echo "ns.st.YOUR_DOMAIN" > /etc/slowdns/ns_st
+[ -f /etc/slowdns/ns_hc ] || cp /root/nsdomain /etc/slowdns/ns_hc 2>/dev/null
+
+ganti_hc() {
+  clear
+  echo -e "${CYAN}"
+  echo "╔══════════════════════════════╗"
+  echo "║      CHANGE NS HC - SLOWDNS  ║"
+  echo "╚══════════════════════════════╝"
+  echo -e "${NC}"
+  echo -e " NS Lama : ${GREEN}$(cat /root/nsdomain 2>/dev/null)${NC}"
+  echo -e " Domain  : ${GREEN}$(cat /etc/xray/domain 2>/dev/null)${NC}"
+  echo ""
+  read -rp " Masukan NS HC Baru (ex: ns.domain.com): " NS_BARU
+  if [[ -z "$NS_BARU" ]]; then echo -e "${RED}NS tidak boleh kosong!${NC}"; sleep 1; return; fi
+  echo "$NS_BARU" > /etc/slowdns/nsdomain
+  echo "$NS_BARU" > /root/nsdomain
+  echo "$NS_BARU" > /etc/xray/dns
+  echo "$NS_BARU" > /etc/xray/nsdomain
+  echo "$NS_BARU" > /etc/slowdns/ns_hc
+  if [ -f /root/slowdns-baru/slowdns.env ]; then sed -i "s|^SLOWDNS_DOMAIN=.*|SLOWDNS_DOMAIN=\"$NS_BARU\"|" /root/slowdns-baru/slowdns.env; fi
+  systemctl restart slowdns.service 2>/dev/null || systemctl restart slowdns 2>/dev/null
+  echo -e ""
+  echo -e "${GREEN}BERHASIL! NS HC jadi: $NS_BARU${NC}"
+  read -n 1 -s -r -p "Tekan tombol apa saja..."
+}
+
+ganti_1f() {
+  clear
+  echo -e "${CYAN}"
+  echo "╔══════════════════════════════╗"
+  echo "║      CHANGE NS 1F - DNSTT    ║"
+  echo "╚══════════════════════════════╝"
+  echo -e "${NC}"
+  echo -e " NS Lama : ${GREEN}$(cat /etc/slowdns/ns_1f 2>/dev/null)${NC}"
+  echo ""
+  read -rp " Masukan NS 1F Baru (ex: ns.1f.domain.com): " NS_BARU
+  if [[ -z "$NS_BARU" ]]; then echo -e "${RED}NS tidak boleh kosong!${NC}"; sleep 1; return; fi
+  echo "$NS_BARU" > /etc/slowdns/ns_1f
+  echo "$NS_BARU" > /etc/slowdns/nsdomain_1f
+  if [ -f /etc/systemd/system/dnstt-1ftunnel.service ]; then
+    sed -i -E "s|ns\.1f\.[^ ]+|${NS_BARU}|g" /etc/systemd/system/dnstt-1ftunnel.service
+    grep -q "$NS_BARU" /etc/systemd/system/dnstt-1ftunnel.service || sed -i -E "s|(-record-queue [0-9]+ )[^ ]+|\1${NS_BARU}|" /etc/systemd/system/dnstt-1ftunnel.service
+    systemctl daemon-reload; systemctl restart dnstt-1ftunnel 2>/dev/null
+  fi
+  echo -e ""
+  echo -e "${GREEN}BERHASIL! NS 1F jadi: $NS_BARU${NC}"
+  read -n 1 -s -r -p "Tekan tombol apa saja..."
+}
+
+ganti_st() {
+  clear
+  echo -e "${CYAN}"
+  echo "╔══════════════════════════════╗"
+  echo "║    CHANGE NS ST - SuryaVPN   ║"
+  echo "╚══════════════════════════════╝"
+  echo -e "${NC}"
+  echo -e " NS Lama : ${GREEN}$(cat /etc/slowdns/ns_st 2>/dev/null)${NC}"
+  echo ""
+  read -rp " Masukan NS ST Baru (ex: ns.st.domain.com): " NS_BARU
+  if [[ -z "$NS_BARU" ]]; then echo -e "${RED}NS tidak boleh kosong!${NC}"; sleep 1; return; fi
+  echo "$NS_BARU" > /etc/slowdns/ns_st
+  echo "$NS_BARU" > /etc/slowdns/nsdomain_st
+  if [ -f /root/slowdns-st/slowdns.env ]; then sed -i "s|^SLOWDNS_DOMAIN=.*|SLOWDNS_DOMAIN=\"$NS_BARU\"|" /root/slowdns-st/slowdns.env; fi
+  systemctl restart slowdns-st 2>/dev/null; systemctl restart slowdns-st.service 2>/dev/null
+  echo -e ""
+  echo -e "${GREEN}BERHASIL! NS ST jadi: $NS_BARU${NC}"
+  read -n 1 -s -r -p "Tekan tombol apa saja..."
+}
+
+while true; do
+clear
+echo -e "${CYAN}"
+echo "╔══════════════════════════════╗"
+echo "║   CHANGE NS DOMAIN SLOWDNS   ║"
+echo "╚══════════════════════════════╝"
+echo -e "${NC}"
+echo -e "${CYAN}┌──────────────────────────────┐${NC}"
+printf "│ %-28s │\n" "1. HC : $(cat /root/nsdomain)"
+printf "│ %-28s │\n" "2. 1F : $(cat /etc/slowdns/ns_1f)"
+printf "│ %-28s │\n" "3. ST : $(cat /etc/slowdns/ns_st)"
+printf "│ %-28s │\n" "0. Kembali"
+echo -e "${CYAN}└──────────────────────────────┘${NC}"
+echo ""
+read -rp " Pilih [0-3]: " pil
+case $pil in
+  1) ganti_hc ;;
+  2) ganti_1f ;;
+  3) ganti_st ;;
+  0) menu; exit 0 ;;
+  *) echo -e "${RED}Pilihan salah!${NC}"; sleep 1 ;;
+esac
+done

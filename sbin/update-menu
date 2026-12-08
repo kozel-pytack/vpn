@@ -4,7 +4,7 @@ VIP_DIR="${VIP_DIR:-/root/vip}"
 if [ ! -d "$VIP_DIR" ]; then
     VIP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)"
 fi
-BASE="${REPO:-https://raw.githubusercontent.com/kozel-pytack/vpn/main/}"
+BASE="${REPO:-https://raw.githubusercontent.com/kozel-pytack/sc-kozel-mantep/main/}"
 clear
 echo -e "\033[1;36m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m"
 echo -e "        UPDATE MENU AUTOSCRIPT"
@@ -14,9 +14,9 @@ for file in $MENU_FILES; do
     if [ -f "${VIP_DIR}/menu/$file" ]; then
         cp -f "${VIP_DIR}/menu/$file" "/usr/local/sbin/$file"
     elif command -v wget >/dev/null 2>&1; then
-        wget -q "${BASE}sbin/$file" -O "/usr/local/sbin/$file"
+        wget -q "${BASE}menu/$file" -O "/usr/local/sbin/$file"
     else
-        curl -fsSL "${BASE}sbin/$file" -o "/usr/local/sbin/$file"
+        curl -fsSL "${BASE}menu/$file" -o "/usr/local/sbin/$file"
     fi
     chmod +x "/usr/local/sbin/$file"
 done

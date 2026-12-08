@@ -17,7 +17,7 @@ VIP_DIR="${VIP_DIR:-/root/vip}"
 if [ ! -d "$VIP_DIR" ]; then
     VIP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." 2>/dev/null && pwd)"
 fi
-REPO="https://raw.githubusercontent.com/kozel-pytack/vpn/main/"
+REPO="https://raw.githubusercontent.com/kozel-pytack/autoscript-vip/main/"
 
 fetch_m() {
     local rel="$1"
