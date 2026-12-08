@@ -55,8 +55,8 @@
         "clients": [
           {"id": "1d1c1d94-6987-4658-a4dc-8821a30fe7e0", "alterId": 0
 #vmess
-### kozel 2026-12-11
-},{"id": "75c2157e-bc35-48e0-a535-8f699249370e","alterId": 0,"email": "kozel"
+### YOUR_USER 2026-12-11
+},{"id": "YOUR_UUID","alterId": 0,"email": "YOUR_USER"
           }
         ]
       },
@@ -112,8 +112,8 @@
         "clients": [
           {"id": "1d1c1d94-6987-4658-a4dc-8821a30fe7e0", "alterId": 0
 #vmessgrpc
-### kozel 2026-12-11
-},{"id": "75c2157e-bc35-48e0-a535-8f699249370e","alterId": 0,"email": "kozel"
+### YOUR_USER 2026-12-11
+},{"id": "YOUR_UUID","alterId": 0,"email": "YOUR_USER"
           }
         ]
       },
