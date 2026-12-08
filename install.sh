@@ -24,6 +24,7 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/xray/xray.key -
 cat /etc/xray/xray.crt /etc/xray/xray.key > /etc/haproxy/hap.pem
 echo "Copy menu + sbin + slowdns..."
 cp -rf sbin/* /usr/local/sbin/
+sed -i "s/YOUR_DOMAIN/$DOMAIN/g" /usr/local/sbin/change-ns
 cp menu/menu /usr/local/sbin/menu
 cp menu/menu /root/vip/menu/menu
 chmod +x /usr/local/sbin/* /root/vip/menu/menu
