@@ -47,4 +47,4 @@ Ketik menu lalu pilih [12] UPDATE MENU
 
 ## TAMPILAN MENU
 
-![menu](Gemini_Generated_Image_rmdisirmdisirmdi.jpeg)
+![menu](menu.jpg)
