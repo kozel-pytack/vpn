@@ -34,14 +34,13 @@ git clone https://github.com/kozel-pytack/vpn.git
 cd vpn
 chmod +x install.sh
 ./install.sh
-> ```
+```
 >
-> ## CARA UPDATE
-> Ketik menu lalu pilih [12] UPDATE MENU
+## CARA UPDATE
+Ketik menu lalu pilih [12] UPDATE MENU
 >
-> ## ORDER & SUPPORT
-> - Telegram: https://t.me/kozelvpn_store
-> - Domain Support: kozel37.my.id
+## ORDER & SUPPORT
+- Telegram: https://t.me/kozelvpn_store
+- Domain Support: kozel37.my.id
 >
-> (C) 2026 KOZEL PYTACK. All Rights Reserved.
-> EOF
+(C) 2026 KOZEL PYTACK. All Rights Reserved.
