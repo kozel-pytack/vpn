@@ -1,0 +1,6 @@
+*.key
+*.pub
+*.BAK*
+*.bak
+*.tar.gz
+backup*/
