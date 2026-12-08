@@ -15,7 +15,7 @@ read -p "Password: " pass
 read -p "Expired (hari, misal 30): " exp
 expdate=$(date -d "+$exp days" +%Y-%m-%d)
 IP=$(curl -s ipv4.icanhazip.com)
-DOMAIN=$(cat /etc/xray/domain 2>/dev/null || echo "kzll.de5.net")
+DOMAIN=$(cat /etc/xray/domain 2>/dev/null || echo "")
 NS_HC=$(cat /etc/slowdns/ns_hc 2>/dev/null || cat /root/nsdomain 2>/dev/null || echo "ns.$DOMAIN")
 NS_1F=$(cat /etc/slowdns/ns_1f 2>/dev/null || echo "ns.1f.$DOMAIN")
 NS_ST=$(cat /etc/slowdns/ns_st 2>/dev/null || echo "ns.st.$DOMAIN")
