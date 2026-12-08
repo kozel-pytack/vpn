@@ -5,7 +5,7 @@ read -p "Masukin Domain lu (contoh: vpn.lu.com): " DOMAIN
 read -p "Masukin NS Domain lu (contoh: ns.vpn.lu.com): " NS
 echo "Install paket: nginx haproxy dropbear xray..."
 apt update -y
-apt install -y nginx haproxy dropbear curl wget socat openssl iptables
+apt install -y nginx haproxy dropbear curl wget socat openssl iptables gotop
 echo "Install Xray..."
 bash -c "$(curl -L https://github.com/XTLS/Xray-core/releases/latest/download/install-release.sh)" @ install
 mkdir -p /etc/xray /etc/haproxy /etc/nginx/conf.d /usr/local/sbin /root/vip/menu /root/slowdns
