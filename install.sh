@@ -4,8 +4,10 @@ echo "=== SC KOZEL VPN - INSTALL VPS BARU (FULL) ==="
 read -p "Masukin Domain lu (contoh: vpn.lu.com): " DOMAIN
 read -p "Masukin NS HC lu (contoh: ns.vpn.lu.com): " NS_HC
 NS_1F="ns.1f.$DOMAIN"
+NS_ST="ns.st.$DOMAIN"
+echo "NS ST otomatis: $NS_ST"
 echo "NS 1F otomatis: $NS_1F"
-export DOMAIN NS_HC NS_1F
+export DOMAIN NS_HC NS_1F NS_ST
 apt update -y
 apt install -y nginx haproxy dropbear curl wget socat openssl iptables gotop python3
 bash -c "$(curl -L https://github.com/XTLS/Xray-core/releases/latest/download/install-release.sh)" @ install
@@ -21,6 +23,7 @@ echo "$DOMAIN" > /etc/xray/domain
 echo "$NS_HC" > /etc/xray/nsdomain
 echo "$NS_HC" > /etc/slowdns/ns_hc
 echo "$NS_1F" > /etc/slowdns/ns_1f
+echo "$NS_ST" > /etc/slowdns/ns_st
 openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/xray/xray.key -out /etc/xray/xray.crt -subj "/CN=$DOMAIN" 2>/dev/null
 cat /etc/xray/xray.crt /etc/xray/xray.key > /etc/haproxy/hap.pem
 cp -rf sbin/* /usr/local/sbin/
@@ -29,8 +32,8 @@ cp menu/menu /usr/local/sbin/menu
 cp menu/menu /root/vip/menu/menu
 chmod +x /usr/local/sbin/* /root/vip/menu/menu
 cp -rf slowdns/* /root/slowdns/
-echo "Install slowdns HC + 1F + dispatcher..."
+echo "Install slowdns HC + 1F + ST + dispatcher..."
 bash slowdns/install.sh
 systemctl restart nginx haproxy dropbear xray 2>/dev/null; systemctl enable nginx haproxy dropbear xray 2>/dev/null
-echo "Install selesai FULL! Domain: $DOMAIN | NS HC: $NS_HC | NS 1F: $NS_1F"
+echo "Install selesai FULL! Domain: $DOMAIN | NS HC: $NS_HC | NS 1F: $NS_1F | NS ST: $NS_ST"
 echo "Ketik 'menu' buat buka menu"
