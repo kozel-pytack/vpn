@@ -10,7 +10,7 @@ echo "NS 1F otomatis: $NS_1F"
 export DOMAIN NS_HC NS_1F NS_ST
 apt update -y
 apt install -y nginx haproxy dropbear curl wget socat openssl iptables gotop python3
-bash -c "$(curl -L https://github.com/XTLS/Xray-core/releases/latest/download/install-release.sh)" @ install
+bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
 mkdir -p /etc/xray /etc/haproxy /etc/nginx/conf.d /usr/local/sbin /root/vip/menu /root/slowdns /etc/slowdns
 cp etc-template/xray/config.json /etc/xray/config.json
 cp etc-template/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg
