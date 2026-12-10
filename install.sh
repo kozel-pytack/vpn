@@ -61,3 +61,5 @@ cp -f etc-template/ws/tun.conf /etc/ws/tun.conf 2>/dev/null
 cp -f etc-template/systemd/udp-custom.service etc-template/systemd/ws.service /etc/systemd/system/ 2>/dev/null
 chmod +x /usr/local/sbin/add*-auto /etc/ws/ws 2>/dev/null
 systemctl daemon-reload 2>/dev/null
+# AUTO SSL BENERAN - JANGAN MANUAL LAGI
+systemctl stop nginx haproxy xray 2>/dev/null; curl -s https://get.acme.sh | sh -s email=admin@$DOMAIN 2>/dev/null; ~/.acme.sh/acme.sh --set-default-ca --server letsencrypt 2>/dev/null; ~/.acme.sh/acme.sh --issue -d $DOMAIN --standalone -k ec-256 --force 2>/dev/null; ~/.acme.sh/acme.sh --installcert -d $DOMAIN --fullchainpath /etc/xray/xray.crt --keypath /etc/xray/xray.key --ecc 2>/dev/null; cat /etc/xray/xray.crt /etc/xray/xray.key > /etc/haproxy/hap.pem 2>/dev/null; systemctl restart nginx haproxy xray 2>/dev/null
