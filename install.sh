@@ -9,16 +9,18 @@ echo "NS ST otomatis: $NS_ST"
 echo "NS 1F otomatis: $NS_1F"
 export DOMAIN NS_HC NS_1F NS_ST
 apt update -y
-apt install -y nginx haproxy dropbear curl wget socat openssl iptables gotop python3
+apt install -y nginx haproxy dropbear curl wget socat openssl iptables python3
 bash -c "$(curl -L https://github.com/XTLS/Xray-install/raw/main/install-release.sh)" @ install
 mkdir -p /etc/xray /etc/haproxy /etc/nginx/conf.d /usr/local/sbin /root/vip/menu /root/slowdns /etc/slowdns
 cp etc-template/xray/config.json /etc/xray/config.json
+mkdir -p /usr/local/etc/xray
+cp etc-template/xray/config.json /usr/local/etc/xray/config.json
 cp etc-template/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg
 cp etc-template/nginx/nginx.conf /etc/nginx/nginx.conf
 cp etc-template/nginx/conf.d/xray.conf /etc/nginx/conf.d/xray.conf
 cp etc-template/dropbear/dropbear /etc/default/dropbear
 cp etc-template/dropbear/issue.net /etc/issue.net
-sed -i "s/xxx/$DOMAIN/g" /etc/xray/config.json /etc/haproxy/haproxy.cfg /etc/nginx/conf.d/xray.conf
+sed -i "s/xxx/$DOMAIN/g" /etc/xray/config.json /usr/local/etc/xray/config.json /etc/haproxy/haproxy.cfg /etc/nginx/conf.d/xray.conf
 echo "$DOMAIN" > /etc/xray/domain
 echo "$NS_HC" > /etc/xray/nsdomain
 echo "$NS_HC" > /etc/slowdns/ns_hc
@@ -34,6 +36,18 @@ chmod +x /usr/local/sbin/* /root/vip/menu/menu
 cp -rf slowdns/* /root/slowdns/
 echo "Install slowdns HC + 1F + ST + dispatcher..."
 bash slowdns/install.sh
-systemctl restart nginx haproxy dropbear xray 2>/dev/null; systemctl enable nginx haproxy dropbear xray 2>/dev/null
+# Install WS-ePro + UDP Custom
+mkdir -p /etc/udp
+cp etc-template/ws/ws /usr/bin/ws
+cp etc-template/ws/tun.conf /usr/bin/tun.conf
+chmod +x /usr/bin/ws
+cp etc-template/udp/udp-custom /etc/udp/udp-custom
+cp etc-template/udp/config.json /etc/udp/config.json
+chmod +x /etc/udp/udp-custom
+cp etc-template/systemd/ws.service /etc/systemd/system/ws.service
+cp etc-template/systemd/udp-custom.service /etc/systemd/system/udp-custom.service
+systemctl daemon-reload
+systemctl enable ws udp-custom
+systemctl restart nginx haproxy dropbear xray ws udp-custom 2>/dev/null; systemctl enable nginx haproxy dropbear xray ws udp-custom 2>/dev/null
 echo "Install selesai FULL! Domain: $DOMAIN | NS HC: $NS_HC | NS 1F: $NS_1F | NS ST: $NS_ST"
 echo "Ketik 'menu' buat buka menu"
