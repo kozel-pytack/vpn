@@ -51,3 +51,13 @@ systemctl enable ws udp-custom
 systemctl restart nginx haproxy dropbear xray ws udp-custom 2>/dev/null; systemctl enable nginx haproxy dropbear xray ws udp-custom 2>/dev/null
 echo "Install selesai FULL! Domain: $DOMAIN | NS HC: $NS_HC | NS 1F: $NS_1F | NS ST: $NS_ST"
 echo "Ketik 'menu' buat buka menu"
+# FIX PUSH SEMUA - KOZEL
+cp -f sbin/addssh-auto sbin/addtr-auto sbin/addvless-auto sbin/addws-auto /usr/local/sbin/ 2>/dev/null
+cp -f etc-template/dropbear/dropbear /etc/default/dropbear 2>/dev/null
+cp -f etc-template/dropbear/issue.net /etc/issue.net 2>/dev/null
+mkdir -p /etc/ws
+cp -f etc-template/ws/ws /etc/ws/ws 2>/dev/null
+cp -f etc-template/ws/tun.conf /etc/ws/tun.conf 2>/dev/null
+cp -f etc-template/systemd/udp-custom.service etc-template/systemd/ws.service /etc/systemd/system/ 2>/dev/null
+chmod +x /usr/local/sbin/add*-auto /etc/ws/ws 2>/dev/null
+systemctl daemon-reload 2>/dev/null
