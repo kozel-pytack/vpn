@@ -15,7 +15,7 @@ mkdir -p /etc/xray /etc/haproxy /etc/nginx/conf.d /usr/local/sbin /root/vip/menu
 cp etc-template/xray/config.json /etc/xray/config.json
 cp etc-template/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg
 cp etc-template/nginx/nginx.conf /etc/nginx/nginx.conf
-cp etc-template/nginx/xray.conf /etc/nginx/conf.d/xray.conf
+cp etc-template/nginx/conf.d/xray.conf /etc/nginx/conf.d/xray.conf
 cp etc-template/dropbear/dropbear /etc/default/dropbear
 cp etc-template/dropbear/issue.net /etc/issue.net
 sed -i "s/xxx/$DOMAIN/g" /etc/xray/config.json /etc/haproxy/haproxy.cfg /etc/nginx/conf.d/xray.conf
