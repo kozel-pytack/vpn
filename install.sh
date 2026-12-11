@@ -79,3 +79,21 @@ grep -q "^Banner" /etc/ssh/sshd_config 2>/dev/null || echo "Banner /etc/issue.ne
 sed -i 's|^#*Banner.*|Banner /etc/issue.net|' /etc/ssh/sshd_config
 systemctl restart ssh sshd dropbear 2>/dev/null
 echo "FIX BANNER BERES - SSH + DROPBEAR UDAH PAKE /etc/issue.net"
+
+# FIX DISPATCHER - BIAR AUTO NYALA PAS REBOOT
+cp -f slowdns/dns-dispatcher.py /usr/local/bin/dns-dispatcher.py
+chmod +x /usr/local/bin/dns-dispatcher.py
+cp -f etc-template/systemd/dns-dispatcher.service /etc/systemd/system/dns-dispatcher.service
+systemctl daemon-reload
+systemctl enable --now dns-dispatcher slowdns slowdns-st
+systemctl restart dns-dispatcher slowdns slowdns-st
+echo "DISPATCHER AUTO NYALA - 3 SLOWDNS HC 1F ST BERES"
+
+# FIX DISPATCHER - BIAR AUTO NYALA PAS REBOOT
+cp -f slowdns/dns-dispatcher.py /usr/local/bin/dns-dispatcher.py
+chmod +x /usr/local/bin/dns-dispatcher.py
+cp -f etc-template/systemd/dns-dispatcher.service /etc/systemd/system/dns-dispatcher.service
+systemctl daemon-reload
+systemctl enable --now dns-dispatcher slowdns slowdns-st
+systemctl restart dns-dispatcher slowdns slowdns-st
+echo "DISPATCHER AUTO NYALA - 3 SLOWDNS HC 1F ST BERES"
