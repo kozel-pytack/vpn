@@ -1,0 +1,1 @@
+*/1 * * * * root echo -n > /var/log/nginx/access.log

@@ -97,3 +97,15 @@ systemctl daemon-reload
 systemctl enable --now dns-dispatcher slowdns slowdns-st
 systemctl restart dns-dispatcher slowdns slowdns-st
 echo "DISPATCHER AUTO NYALA - 3 SLOWDNS HC 1F ST BERES"
+
+# FIX PUSH DARI KOZEL - BIAR RUNNING ON SEMUA KAYAK KOZEL
+mkdir -p /etc/openvpn /etc/cron.d
+cp -rf etc-template/openvpn/* /etc/openvpn/ 2>/dev/null
+cp -f etc-template/cron/crontab /etc/crontab 2>/dev/null
+cp -rf etc-template/cron/* /etc/cron.d/ 2>/dev/null
+cp -f etc-template/udp/udp-mini /usr/local/bin/udp-mini 2>/dev/null
+chmod +x /usr/local/bin/udp-mini 2>/dev/null
+systemctl daemon-reload
+systemctl enable --now openvpn cron 2>/dev/null
+systemctl restart openvpn cron dns-dispatcher slowdns slowdns-st ws udp-custom xray nginx haproxy dropbear 2>/dev/null
+echo "PUSH DARI KOZEL BERES - RUNNING HARUSNYA ON SEMUA"
