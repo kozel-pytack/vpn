@@ -39,7 +39,9 @@ bash slowdns/install.sh
 # Install WS-ePro + UDP Custom
 mkdir -p /etc/udp
 cp etc-template/ws/ws /usr/bin/ws
+cp -f etc-template/ws/ws /etc/ws/ws
 cp etc-template/ws/tun.conf /usr/bin/tun.conf
+cp -f etc-template/ws/tun.conf /etc/ws/tun.conf
 chmod +x /usr/bin/ws
 cp etc-template/udp/udp-custom /etc/udp/udp-custom
 cp etc-template/udp/config.json /etc/udp/config.json
@@ -63,3 +65,8 @@ chmod +x /usr/local/sbin/add*-auto /etc/ws/ws 2>/dev/null
 systemctl daemon-reload 2>/dev/null
 # AUTO SSL BENERAN - JANGAN MANUAL LAGI
 systemctl stop nginx haproxy xray 2>/dev/null; curl -s https://get.acme.sh | sh -s email=admin@$DOMAIN 2>/dev/null; ~/.acme.sh/acme.sh --set-default-ca --server letsencrypt 2>/dev/null; ~/.acme.sh/acme.sh --issue -d $DOMAIN --standalone -k ec-256 --force 2>/dev/null; ~/.acme.sh/acme.sh --installcert -d $DOMAIN --fullchainpath /etc/xray/xray.crt --keypath /etc/xray/xray.key --ecc 2>/dev/null; cat /etc/xray/xray.crt /etc/xray/xray.key > /etc/haproxy/hap.pem 2>/dev/null; systemctl restart nginx haproxy xray 2>/dev/null
+
+systemctl daemon-reload
+systemctl enable --now ws udp-custom nginx haproxy xray
+systemctl restart ws udp-custom nginx haproxy xray
+systemctl is-active nginx haproxy xray ws udp-custom
