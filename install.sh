@@ -70,3 +70,12 @@ systemctl daemon-reload
 systemctl enable --now ws udp-custom nginx haproxy xray
 systemctl restart ws udp-custom nginx haproxy xray
 systemctl is-active nginx haproxy xray ws udp-custom
+
+# FIX BANNER - DARI NATSS, BIAR GAK MANUAL LAGI
+cp -f etc-template/dropbear/issue.net /etc/issue.net 2>/dev/null
+cp -f etc-template/dropbear/issue.net /etc/banner 2>/dev/null
+# Biar SSH + Dropbear pake banner yang sama
+grep -q "^Banner" /etc/ssh/sshd_config 2>/dev/null || echo "Banner /etc/issue.net" >> /etc/ssh/sshd_config
+sed -i 's|^#*Banner.*|Banner /etc/issue.net|' /etc/ssh/sshd_config
+systemctl restart ssh sshd dropbear 2>/dev/null
+echo "FIX BANNER BERES - SSH + DROPBEAR UDAH PAKE /etc/issue.net"
