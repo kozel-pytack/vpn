@@ -2,9 +2,9 @@
 # Install SlowDNS HC + 1F + ST + Dispatcher
 set -e
 DOMAIN="${DOMAIN:-$(cat /etc/xray/domain 2>/dev/null)}"
-NS_HC="${NS_HC:-$(cat /etc/slowdns/ns_hc 2>/dev/null)}"
-NS_1F="${NS_1F:-$(cat /etc/slowdns/ns_1f 2>/dev/null)}"
-NS_ST="${NS_ST:-$(cat /etc/slowdns/ns_st 2>/dev/null)}"
+NS_HC="${NS_HC:-$(cat /etc/slowdns/ns_hc 2>/dev/null || echo "ns.$DOMAIN")}"
+NS_1F="${NS_1F:-$(cat /etc/slowdns/ns_1f 2>/dev/null || echo "ns.1f.$DOMAIN")}"
+NS_ST="${NS_ST:-$(cat /etc/slowdns/ns_st 2>/dev/null || echo "ns.st.$DOMAIN")}"
 mkdir -p /root/slowdns /root/slowdns-st /etc/slowdns /etc/dnstt-1ftunnel /usr/local/bin
 id dnstt &>/dev/null || useradd -r -s /bin/false -M dnstt || true
 cp -f slowdns/slowdns /root/slowdns/slowdns
