@@ -1,6 +1,5 @@
 *.key
-*.pub
-*.BAK*
-*.bak
+server.pub
+server.key
 *.tar.gz
-backup*/
+backup/

@@ -1,10 +1,20 @@
-import socket, threading, time, itertools
-LISTEN = ("38.191.91.237", 53)
-UPS = {".ns.st.esqueen.my.id": ("127.0.0.1", 5302), ".ns.1f.esqueen.my.id": ("127.0.0.1", 5300), ".ns.esqueen.my.id": ("127.0.0.1", 5301)}
+import socket, threading, time, itertools, os
+# GENERIC - auto-detect domain, bind semua IP
+def get_domain():
+    for p in ["/etc/xray/domain", "/etc/slowdns/domain", "/root/nsdomain"]:
+        try:
+            d=open(p).read().strip().lower()
+            if d: return d
+        except: pass
+    return "esqueen.my.id"
+DOMAIN = get_domain()
+LISTEN = ("0.0.0.0", 53)
+UPS = {f".ns.st.{DOMAIN}": ("127.0.0.1", 5302), f".ns.1f.{DOMAIN}": ("127.0.0.1", 5300), f".ns.{DOMAIN}": ("127.0.0.1", 5301)}
+SUFFIXES = tuple(UPS.keys())
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.bind(LISTEN)
 up_socks = {}
-maps = {}  # (new_txid, target) -> (orig_txid, client_addr, time)
+maps = {}
 counter = itertools.count(1)
 lock = threading.Lock()
 def get_qname(data):
@@ -33,21 +43,20 @@ for name, target in UPS.items():
     s.connect(target)
     up_socks[name]=s
     threading.Thread(target=recv_loop, args=(name, s), daemon=True).start()
-print("dispatcher v3 listen", flush=True)
+print(f"dispatcher v3-generic listen {LISTEN} domain={DOMAIN}", flush=True)
 while True:
     try:
         data, addr = sock.recvfrom(4096)
         if len(data) < 13: continue
         q = get_qname(data)
         target_name = None
-        for suffix in (".ns.st.esqueen.my.id", ".ns.1f.esqueen.my.id", ".ns.esqueen.my.id"):
+        for suffix in SUFFIXES:
             if q.endswith(suffix):
                 target_name = suffix; break
         if not target_name: continue
         new_id = next(counter) % 65536
         new_id_b = new_id.to_bytes(2, 'big')
         with lock:
-            # bersihin entry lama yg udah >10 detik biar maps gak numpuk
             if len(maps) > 20000:
                 now = time.time()
                 for k in list(maps.keys()):
