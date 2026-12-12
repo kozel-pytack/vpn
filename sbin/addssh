@@ -33,8 +33,8 @@ ipsaya=$(curl -sS ipv4.icanhazip.com)
 
 clear
 IP=$(curl -sS ipv4.icanhazip.com)
-NS=$( cat /etc/xray/dns )
-PUB=$( cat /etc/slowdns/server.pub )
+NS=$(cat /etc/xray/dns 2>/dev/null || cat /etc/slowdns/ns_hc 2>/dev/null || cat /root/nsdomain 2>/dev/null)
+PUB=$(cat /etc/slowdns/server.pub 2>/dev/null || cat /etc/dnstt-hc/server.pub 2>/dev/null || cat /root/slowdns/server.pub 2>/dev/null)
 domain=$(cat /etc/xray/domain)
 clear
 echo -e "\033[1;93m_____________________________________________________\033[0m" | tee -a /etc/user-create/user.log

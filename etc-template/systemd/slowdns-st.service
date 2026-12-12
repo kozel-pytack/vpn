@@ -1,0 +1,13 @@
+[Unit]
+Description=SlowDNS server ST
+After=network-online.target
+Wants=network-online.target
+[Service]
+WorkingDirectory=/root/slowdns-st
+EnvironmentFile=/root/slowdns-st/slowdns.env
+ExecStart=/root/slowdns-st/slowdns -udp ${SLOWDNS_UDP_ADDR} -privkey-file ${SLOWDNS_PRIVKEY_FILE} $SLOWDNS_EXTRA_ARGS ${SLOWDNS_DOMAIN} ${SLOWDNS_UPSTREAM_ADDR}
+Restart=on-failure
+RestartSec=5s
+LimitNOFILE=1048576
+[Install]
+WantedBy=multi-user.target

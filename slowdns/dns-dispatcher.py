@@ -1,44 +1,59 @@
-import socket, threading
-
-LISTEN = ("10.3.0.8", 53)
-UP_1F = ("127.0.0.1", 5300)
-UP_HC = ("127.0.0.1", 5301)
-UP_ST = ("127.0.0.1", 5302)
-
+import socket, threading, time, itertools
+LISTEN = ("38.191.91.237", 53)
+UPS = {".ns.st.esqueen.my.id": ("127.0.0.1", 5302), ".ns.1f.esqueen.my.id": ("127.0.0.1", 5300), ".ns.esqueen.my.id": ("127.0.0.1", 5301)}
 sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
 sock.bind(LISTEN)
-print(f"dispatcher listen {LISTEN}", flush=True)
-
+up_socks = {}
+maps = {}  # (new_txid, target) -> (orig_txid, client_addr, time)
+counter = itertools.count(1)
+lock = threading.Lock()
 def get_qname(data):
     try:
-        # skip header 12 byte, baca QNAME sampe 0x00
-        i = 12
-        parts = []
-        while i < len(data) and data[i] != 0:
-            l = data[i]
-            i += 1
-            parts.append(data[i:i+l].decode(errors='ignore'))
-            i += l
+        i=12; parts=[]
+        while i < len(data) and data[i]!=0:
+            l=data[i]; i+=1; parts.append(data[i:i+l].decode(errors='ignore')); i+=l
         return ".".join(parts).lower()
-    except:
-        return ""
-
-def handle(data, addr):
-    qname = get_qname(data)
-    target = UP_1F if "1f" in qname else (UP_ST if "ns.st" in qname else UP_HC)
-    try:
-        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-        s.settimeout(5)
-        s.sendto(data, target)
-        resp, _ = s.recvfrom(4096)
-        sock.sendto(resp, addr)
-        s.close()
-    except Exception as e:
-        print(f"fail {qname} -> {target}: {e}", flush=True)
-
+    except: return ""
+def recv_loop(name, usock):
+    while True:
+        try:
+            resp, _ = usock.recvfrom(4096)
+            if len(resp) < 2: continue
+            with lock:
+                ent = maps.pop((resp[:2], name), None)
+            if ent:
+                orig, addr, _ = ent
+                resp = orig + resp[2:]
+                try: sock.sendto(resp, addr)
+                except: pass
+        except Exception:
+            time.sleep(0.001)
+for name, target in UPS.items():
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.connect(target)
+    up_socks[name]=s
+    threading.Thread(target=recv_loop, args=(name, s), daemon=True).start()
+print("dispatcher v3 listen", flush=True)
 while True:
     try:
         data, addr = sock.recvfrom(4096)
-        threading.Thread(target=handle, args=(data, addr), daemon=True).start()
+        if len(data) < 13: continue
+        q = get_qname(data)
+        target_name = None
+        for suffix in (".ns.st.esqueen.my.id", ".ns.1f.esqueen.my.id", ".ns.esqueen.my.id"):
+            if q.endswith(suffix):
+                target_name = suffix; break
+        if not target_name: continue
+        new_id = next(counter) % 65536
+        new_id_b = new_id.to_bytes(2, 'big')
+        with lock:
+            # bersihin entry lama yg udah >10 detik biar maps gak numpuk
+            if len(maps) > 20000:
+                now = time.time()
+                for k in list(maps.keys()):
+                    if now - maps[k][2] > 10: del maps[k]
+            maps[(new_id_b, target_name)] = (data[:2], addr, time.time())
+        try: up_socks[target_name].send(new_id_b + data[2:])
+        except Exception as e: print(f"send fail {e}", flush=True)
     except Exception as e:
         print(e, flush=True)

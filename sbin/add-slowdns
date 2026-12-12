@@ -22,7 +22,7 @@ NS_ST=$(cat /etc/slowdns/ns_st 2>/dev/null || echo "ns.st.$DOMAIN")
 id "$user" &>/dev/null && userdel -f "$user"
 useradd -M -s /bin/false -e "$expdate" "$user"
 echo "$user:$pass" | chpasswd
-PUB_HC=$(cat /etc/dnstt-hc/server.pub 2>/dev/null || cat /root/slowdns-baru/server.pub 2>/dev/null)
+PUB_HC=$(cat /etc/dnstt-hc/server.pub 2>/dev/null || cat /root/slowdns/server.pub 2>/dev/null || cat /root/slowdns-baru/server.pub 2>/dev/null)
 PUB_1F=$(cat /etc/dnstt-1ftunnel/server.pub 2>/dev/null)
 PUB_ST=$(cat /etc/dnstt-st/server.pub 2>/dev/null || cat /root/slowdns-st/server.pub 2>/dev/null)
 clear

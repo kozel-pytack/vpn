@@ -1,0 +1,12 @@
+[Unit]
+Description=SlowDNS server HC
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+ExecStart=/root/slowdns/slowdns -udp 127.0.0.1:5301 -privkey-file /root/slowdns/server.key -record-type auto ns.esqueen.my.id 127.0.0.1:443
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+[Install]
+WantedBy=multi-user.target

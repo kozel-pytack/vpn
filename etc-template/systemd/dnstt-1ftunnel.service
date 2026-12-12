@@ -1,0 +1,16 @@
+[Unit]
+Description=SlowDNS server untuk 1FTunnel
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+Environment=SLOWDNS_KCP_WINDOW=2048
+Environment=SLOWDNS_KCP_INTERVAL=10
+Environment=SLOWDNS_KCP_ACK_NODELAY=1
+Environment=GOGC=300
+ExecStart=/usr/local/bin/dnstt-1ftunnel -udp :5300 -privkey-file /etc/dnstt-1ftunnel/server.key -mtu 1232 -record-queue 2048 ns.1f.esqueen.my.id 127.0.0.1:443
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+[Install]
+WantedBy=multi-user.target
